@@ -32,6 +32,7 @@ export const projects = [
     liveDemo: "https://ecom-five-tan.vercel.app/",
     featured: true
   },
+  
   {
     id: 2,
     title: "Evenza Website",
