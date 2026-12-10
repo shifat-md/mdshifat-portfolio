@@ -1,5 +1,5 @@
-import React from 'react';
-import { Routes, Route } from 'react-router-dom';
+﻿import React from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import AnimatedSpaceBackground from './components/AnimatedSpaceBackground';
@@ -14,6 +14,7 @@ import Education from './pages/Education';
 import Contact from './pages/Contact';
 
 function App() {
+  const { pathname } = useLocation();
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative' }}>
       {/* Dynamic Starry Space / Nebula Canvas Background */}
@@ -23,7 +24,7 @@ function App() {
       <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
         <Navbar />
         
-        <main style={{ flexGrow: 1 }}>
+        <main key={pathname} className="page-enter" style={{ flexGrow: 1 }}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
@@ -44,3 +45,4 @@ function App() {
 }
 
 export default App;
+

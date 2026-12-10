@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { FaBars, FaTimes, FaCode } from 'react-icons/fa';
 import { personalInfo } from '../data/personalInfo';
@@ -39,10 +39,10 @@ const Navbar = () => {
         top: 0,
         zIndex: 1000,
         transition: 'all 0.3s ease',
-        background: scrolled ? 'rgba(7, 9, 19, 0.85)' : 'rgba(7, 9, 19, 0.5)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
-        borderBottom: scrolled ? '1px solid rgba(99, 102, 241, 0.2)' : '1px solid transparent',
+        background: scrolled ? 'rgba(10, 11, 20, 0.72)' : 'rgba(10, 11, 20, 0.35)',
+        backdropFilter: 'blur(22px) saturate(160%)',
+        WebkitBackdropFilter: 'blur(22px) saturate(160%)',
+        borderBottom: scrolled ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid transparent',
         boxShadow: scrolled ? '0 10px 30px rgba(0, 0, 0, 0.4)' : 'none'
       }}
     >
@@ -63,6 +63,7 @@ const Navbar = () => {
             alignItems: 'center',
             gap: '10px',
             fontSize: '1.25rem',
+            fontFamily: 'var(--font-display)',
             fontWeight: 800,
             letterSpacing: '-0.02em',
             color: '#ffffff'
@@ -108,8 +109,8 @@ const Navbar = () => {
                 fontSize: '0.92rem',
                 fontWeight: 500,
                 color: isActive ? '#ffffff' : 'var(--text-secondary)',
-                background: isActive ? 'rgba(99, 102, 241, 0.2)' : 'transparent',
-                border: isActive ? '1px solid rgba(99, 102, 241, 0.4)' : '1px solid transparent',
+                background: isActive ? 'rgba(255, 255, 255, 0.08)' : 'transparent',
+                border: isActive ? '1px solid rgba(255, 255, 255, 0.16)' : '1px solid transparent',
                 transition: 'all 0.2s ease'
               })}
             >
@@ -172,7 +173,7 @@ const Navbar = () => {
                 fontSize: '1rem',
                 fontWeight: 600,
                 color: isActive ? '#ffffff' : 'var(--text-secondary)',
-                background: isActive ? 'rgba(99, 102, 241, 0.2)' : 'rgba(255, 255, 255, 0.03)',
+                background: isActive ? 'rgba(139, 92, 246, 0.2)' : 'rgba(255, 255, 255, 0.03)',
                 border: isActive ? '1px solid rgba(99, 102, 241, 0.4)' : '1px solid transparent'
               })}
             >
@@ -206,3 +207,4 @@ const Navbar = () => {
 };
 
 export default Navbar;
+

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+﻿import React, { useEffect, useRef } from 'react';
 
 /**
  * AnimatedSpaceBackground
@@ -7,6 +7,15 @@ import React, { useEffect, useRef } from 'react';
  */
 const AnimatedSpaceBackground = () => {
   const canvasRef = useRef(null);
+  const glowRef = useRef(null);
+
+  useEffect(() => {
+    const move = (e) => {
+      if (glowRef.current) glowRef.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+    };
+    window.addEventListener('pointermove', move, { passive: true });
+    return () => window.removeEventListener('pointermove', move);
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -47,9 +56,9 @@ const AnimatedSpaceBackground = () => {
         height * 0.5,
         Math.max(width, height) * 0.8
       );
-      gradient.addColorStop(0, 'rgba(15, 23, 42, 0.4)');
-      gradient.addColorStop(0.5, 'rgba(10, 15, 30, 0.7)');
-      gradient.addColorStop(1, 'rgba(7, 9, 19, 0.95)');
+      gradient.addColorStop(0, 'rgba(5, 6, 11, 0.2)');
+      gradient.addColorStop(0.5, 'rgba(5, 6, 11, 0.6)');
+      gradient.addColorStop(1, 'rgba(5, 6, 11, 0.92)');
       ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, width, height);
 
@@ -87,6 +96,10 @@ const AnimatedSpaceBackground = () => {
   }, []);
 
   return (
+    <>
+    <div className="aurora" aria-hidden="true"><span className="a1" /><span className="a2" /><span className="a3" /></div>
+    <div className="grid-overlay" aria-hidden="true" />
+    <div className="cursor-glow" ref={glowRef} aria-hidden="true" />
     <canvas
       ref={canvasRef}
       style={{
@@ -100,7 +113,9 @@ const AnimatedSpaceBackground = () => {
       }}
       aria-hidden="true"
     />
+    </>
   );
 };
 
 export default AnimatedSpaceBackground;
+
